@@ -1,0 +1,55 @@
+version: '3.8'
+name: cs4297-lab
+
+services:
+  dev-environment:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: lab-dev-env
+    volumes:
+      - .:/cs4297-lab-dev
+      - ~/.m2:/home/developer/.m2
+      - "/tmp/.X11-unix:/tmp/.X11-unix"
+      - ~/.ssh:/root/.ssh:ro
+      - ~/.gitconfig:/root/.gitconfig:ro
+    environment:
+      - DISPLAY=:0
+      - DB_HOST=mysql-db
+      - DB_USER=user
+      - DB_PASSWORD=password
+      - DB_NAME=db
+      - DB_PORT=3306
+    networks:
+      - dev-network
+    depends_on:
+      mysql-db:
+        condition: service_healthy
+
+  mysql-db:
+    image: docker.io/library/mysql:8.0
+    container_name: mysql-db
+    environment:
+      MYSQL_ROOT_PASSWORD: password
+      MYSQL_DATABASE: db 
+      MYSQL_USER: user
+      MYSQL_PASSWORD: password
+    volumes:
+      - mysql-data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    networks:
+      - dev-network
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-u", "root", "-p$$MYSQL_ROOT_PASSWORD"]
+      interval: 10s
+      timeout: 5s
+      retries: 5
+
+networks:
+  dev-network:
+    driver: bridge
+
+volumes:
+  mysql-data:
+    driver: local

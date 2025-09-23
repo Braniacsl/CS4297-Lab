@@ -16,9 +16,9 @@ services:
     environment:
       - DISPLAY=:0
       - DB_HOST=mysql-db
-      - DB_USER=user
-      - DB_PASSWORD=password
-      - DB_NAME=db
+      - DB_USER=testuser
+      - DB_PASSWORD=testpass
+      - DB_NAME=testdb
       - DB_PORT=3306
     networks:
       - dev-network
@@ -30,12 +30,13 @@ services:
     image: docker.io/library/mysql:8.0
     container_name: mysql-db
     environment:
-      MYSQL_ROOT_PASSWORD: password
-      MYSQL_DATABASE: db 
-      MYSQL_USER: user
-      MYSQL_PASSWORD: password
+      MYSQL_ROOT_PASSWORD: rootpass
+      MYSQL_DATABASE: testdb
+      MYSQL_USER: testuser
+      MYSQL_PASSWORD: testpass
     volumes:
       - mysql-data:/var/lib/mysql
+      - ./init.sql:/docker-entrypoint-initdb.d/init.sql
     ports:
       - "3307:3306"
     networks:

@@ -48,7 +48,7 @@ For Windows users, the recommended setup involves using Windows Subsystem for Li
 
   Download and install docker desktop for windows. It integrates with wsl 2 and will manage your containers.
 
-    [Download Docker Desktop](https://www.docker.com/products/docker-desktop/)
+[Download Docker Desktop](https://www.docker.com/products/docker-desktop/)
 
   During setup, ensure you select the option to use the wsl 2 based engine.
 
@@ -56,7 +56,7 @@ For Windows users, the recommended setup involves using Windows Subsystem for Li
 
   To display GUI applications (like intellij and postman) from the container, you need an x server on windows.
 
-    [Download VcXsrv](https://vcxsrv.com/)
+[Download VcXsrv](https://vcxsrv.com/)
 
 4. Configure the WSL Environment
 
